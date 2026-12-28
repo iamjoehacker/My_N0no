@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>To My Nono (نونتي) 💕 | 5 Years & A New Chapter</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Amiri (Arabic), Playfair Display & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-deep: #040716;
+      --gold: #f5c97a;
+      --gold-bright: #ffe6b0;
+      --rose: #f2a7bb;
+      --glass: rgba(10, 15, 38, 0.62);
+      --border-gold: rgba(245, 201, 122, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-deep);
+      color: #faf3e6;
+      font-family: "Cairo", "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-ar-serif { font-family: "Amiri", Georgia, serif; }
+    .font-ar-sans  { font-family: "Cairo", sans-serif; }
+    .font-en-serif { font-family: "Playfair Display", Georgia, serif; }
+    .font-en-sans  { font-family: "Inter", sans-serif; }
+
+    /* Smooth Chapter Visibility */
+    .chapter {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+      z-index: 10;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .chapter.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Fullscreen Canvases */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Luxurious Glass Card */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.58),
+        0 0 36px rgba(245, 201, 122, 0.08),
+        inset 0 1px 0 rgba(255, 235, 195, 0.12);
+    }
+
+    /* Gold Glow Typography */
+    .text-glow {
+      text-shadow: 0 2px 24px rgba(245, 201, 122, 0.32), 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Chapter 1: Keypad & Shake Animation */
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 201, 122, 0.45);
+      background: transparent;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pin-dot.filled {
+      background: var(--gold);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(245, 201, 122, 0.8);
+      transform: scale(1.18);
+    }
+    .pin-dot.error {
+      background: #f47292;
+      border-color: #fda4b8;
+      box-shadow: 0 0 14px rgba(244, 114, 146, 0.8);
+    }
+    .keypad-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 201, 122, 0.2);
+      color: #fff6e5;
+      border-radius: 9999px;
+      height: 58px;
+      font-size: 1.35rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .keypad-btn:hover {
+      background: rgba(245, 201, 122, 0.16);
+      border-color: rgba(245, 201, 122, 0.55);
+      transform: translateY(-1px);
+    }
+    .keypad-btn:active {
+      transform: scale(0.94);
+      background: rgba(245, 201, 122, 0.28);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .shake {
+      animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    /* Chapter 2: Reason Card Transition */
+    .reason-fade {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reason-fade.switching {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+
+    /* Chapter 3: Envelope inside Stardust Heart */
+    .envelope-btn {
+      position: relative;
+      width: 112px;
+      height: 76px;
+      background: linear-gradient(145deg, #fff3dc, #f0d7a8);
+      border-radius: 10px;
+      border: 1.5px solid #d8ab5b;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 0 32px rgba(245, 201, 122, 0.45),
+        0 0 60px rgba(242, 167, 187, 0.25);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .envelope-btn:hover {
+      transform: scale(1.09) translateY(-4px);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(245, 201, 122, 0.72),
+        0 0 80px rgba(242, 167, 187, 0.4);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      border-left: 55px solid transparent;
+      border-right: 55px solid transparent;
+      border-top: 42px solid #e6c688;
+      transform-origin: top;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+    .envelope-btn.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d94a6a, #8a1f38);
+      border: 1.5px solid #f7b7c6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #ffe8ee;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+      transition: opacity 0.25s ease;
+    }
+    .envelope-btn.opened .wax-seal {
+      opacity: 0;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .pulse-gentle {
+      animation: pulseGentle 2.6s ease-in-out infinite;
+    }
+
+    /* Corner ornaments for Love Letter */
+    .ornament {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: rgba(245, 201, 122, 0.55);
+      pointer-events: none;
+    }
+    .ornament-tl { top: 14px; left: 14px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .ornament-tr { top: 14px; right: 14px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .ornament-bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .ornament-br { bottom: 14px; right: 14px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    /* Chapter 4: Keepsake Cards */
+    .memory-card {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .memory-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 201, 122, 0.55);
+    }
+    .memory-card.expanded {
+      border-color: rgba(245, 201, 122, 0.72);
+      background: rgba(16, 22, 52, 0.8);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 201, 122, 0.18);
+    }
+    .card-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.35s ease;
+    }
+    .memory-card.expanded .card-body {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 0.85rem;
+    }
+
+    /* Gold shimmer button */
+    .gold-btn {
+      background: linear-gradient(135deg, #f8d892, #e5aa54);
+      color: #0b0e1f;
+      box-shadow: 0 10px 28px rgba(245, 201, 122, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 36px rgba(245, 201, 122, 0.42);
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(4, 7, 22, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 201, 122, 0.32); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <!-- Discreet Top Navigation Bar (Shown after unlocking Chapter 1) -->
+  <nav
+    id="topNav"
+    class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between transition-all duration-500 opacity-0 pointer-events-none"
+    style="background: linear-gradient(to bottom, rgba(4,7,22,0.85), rgba(4,7,22,0));"
+  >
+    <div class="flex items-center gap-2">
+      <span class="text-amber-300 text-sm">🌙</span>
+      <span class="font-en-serif text-sm sm:text-base tracking-wider text-amber-100/85 hidden sm:inline">My Nono (نونتي)</span>
+    </div>
+
+    <!-- Chapter Progress Dots -->
+    <div class="flex items-center gap-2 sm:gap-2.5 bg-slate-950/60 backdrop-blur-md border border-amber-200/20 rounded-full px-3.5 py-1.5">
+      <button data-jump="1" class="nav-dot w-2.5 h-2.5 rounded-full bg-amber-200/30 hover:bg-amber-300 transition" title="Chapter 1: Lock"></button>
+      <button data-jump="2" class="nav-dot w-2.5 h-2.5 rounded-full bg-amber-200/30 hover:bg-amber-300 transition" title="Chapter 2: 100 Reasons"></button>
+      <button data-jump="3" class="nav-dot w-2.5 h-2.5 rounded-full bg-amber-200/30 hover:bg-amber-300 transition" title="Chapter 3: Star & Letter"></button>
+      <button data-jump="4" class="nav-dot w-2.5 h-2.5 rounded-full bg-amber-200/30 hover:bg-amber-300 transition" title="Chapter 4: Nile Lanterns"></button>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button
+        id="muteToggleBtn"
+        class="text-xs sm:text-sm text-amber-200/85 hover:text-amber-200 bg-slate-950/55 border border-amber-200/20 rounded-full px-2.5 py-1 transition"
+        title="تشغيل / كتم الصوت"
+        aria-label="Toggle music"
+      >
+        🔊
+      </button>
+      <button
+        id="replayAllBtn"
+        class="text-[11px] sm:text-xs font-ar-sans text-amber-100/75 hover:text-amber-200 bg-slate-950/55 border border-amber-200/20 rounded-full px-3 py-1 transition"
+        title="Replay from beginning"
+      >
+        ↺ <span class="hidden sm:inline">من الأول</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Chapter Audio Tracks (Replace these filenames with your own MP3 files in the same folder) -->
+  <audio id="audio1" src="song1.mp3" loop preload="auto"></audio>
+  <audio id="audio2" src="song2.mp3" loop preload="auto"></audio>
+  <audio id="audio3" src="song3.mp3" loop preload="auto"></audio>
+  <audio id="audio4" src="song4.mp3" loop preload="auto"></audio>
+
+      <!-- ======================================================================
+       CHAPTER 1: PRIVATE PASSWORD GATE (0101)
+       ====================================================================== -->
+  <section id="chapter1" class="chapter active flex items-center justify-center p-4 sm:p-6">
+    <canvas id="dustCanvas" class="bg-canvas"></canvas>
+
+    <div id="lockCard" class="glass-card relative z-10 w-full max-w-sm rounded-3xl p-7 sm:p-9 text-center">
+      <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-amber-300/10 border border-amber-300/35 flex items-center justify-center text-2xl shadow-[0_0_24px_rgba(245,201,122,0.2)]">
+        🌙
+      </div>
+      <h1 class="font-en-serif text-3xl sm:text-4xl text-amber-50 text-glow">
+        My Nono <span class="font-ar-serif text-2xl sm:text-3xl text-amber-200">(نونتي)</span>
+      </h1>
+      <p dir="rtl" class="font-ar-serif text-sm sm:text-base text-rose-200/85 mt-1">
+        مكان هادي ودافي معمول عشانك إنتي وبس
+      </p>
+      <p class="font-en-serif italic text-xs sm:text-sm text-amber-100/70">
+        A calm, safe little space made just for you
+      </p>
+
+      <div class="my-5 h-px w-24 mx-auto bg-gradient-to-r from-transparent via-amber-300/50 to-transparent"></div>
+
+      <p dir="rtl" class="font-ar-serif text-lg sm:text-xl text-amber-100/95 leading-snug">
+        دخّلي باسورد قلبي يا روحي
+      </p>
+      <p class="font-en-serif italic text-xs sm:text-sm text-rose-200/80 mt-1">
+        Enter the password to this safe space, Nono
+      </p>
+      <p dir="rtl" class="font-ar-sans text-[11px] sm:text-xs text-amber-100/65 mt-2">
+        ٤ أرقام صغيرة… لحكاية 5 سنين والدنيا رجّعتنا لبعض تاني
+      </p>
+      <p class="font-en-sans text-[10px] sm:text-[11px] text-amber-100/45 mt-0.5">
+        4 little digits… for 5 years and life bringing us back together
+      </p>
+
+      <!-- 4 PIN Dots -->
+      <div id="pinDots" class="flex items-center justify-center gap-4 my-6">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <!-- Feedback Message -->
+      <p id="pinMessage" dir="rtl" class="font-ar-sans text-xs sm:text-sm min-h-[22px] mb-3 text-rose-300 transition-opacity"></p>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
+        <button class="keypad-btn" data-key="1">1</button>
+        <button class="keypad-btn" data-key="2">2</button>
+        <button class="keypad-btn" data-key="3">3</button>
+        <button class="keypad-btn" data-key="4">4</button>
+        <button class="keypad-btn" data-key="5">5</button>
+        <button class="keypad-btn" data-key="6">6</button>
+        <button class="keypad-btn" data-key="7">7</button>
+        <button class="keypad-btn" data-key="8">8</button>
+        <button class="keypad-btn" data-key="9">9</button>
+        <button class="keypad-btn text-sm text-amber-200/80" data-action="clear">مسح</button>
+        <button class="keypad-btn" data-key="0">0</button>
+        <button class="keypad-btn text-lg text-amber-200/90" data-action="back">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 2: 100 REASONS WHY I LOVE YOU
+       ====================================================================== -->
+  <section id="chapter2" class="chapter">
+    <canvas id="reasonsCanvas" class="bg-canvas"></canvas>
+
+    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-20 pb-14 max-w-2xl mx-auto text-center">
+      <div class="mb-6">
+        <span class="inline-block rounded-full border border-rose-300/30 bg-slate-950/45 px-4 py-1 text-[11px] font-ar-sans text-rose-200/90 mb-3">
+          Chapter 2 • الفصل الثاني • 100 Reasons
+        </span>
+        <h2 dir="rtl" class="font-ar-serif text-3xl sm:text-5xl text-amber-50 text-glow">
+          100 سبب ليه غالية عليا يا نونتي
+        </h2>
+        <p class="font-en-serif italic text-sm sm:text-base text-amber-200/80 mt-1">
+          5 years, one goodbye, life bringing us back—and I'm here while you heal
+        </p>
+      </div>
+
+      <!-- Progress Counter & Bar -->
+      <div class="w-full max-w-md mb-5">
+        <div class="flex items-center justify-between text-xs text-amber-200/85 mb-2 font-en-sans">
+          <span id="reasonCounter" class="tracking-widest font-semibold text-amber-300">01 / 100</span>
+          <span id="reasonCategory" dir="rtl" class="font-ar-sans text-rose-200/85">قلبك وطيبتك</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-900/70 rounded-full overflow-hidden border border-amber-200/15">
+          <div id="reasonProgressBar" class="h-full bg-gradient-to-r from-rose-300 via-amber-300 to-amber-200 rounded-full transition-all duration-300" style="width: 1%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Floating Reason Card -->
+      <div class="glass-card w-full max-w-xl rounded-3xl p-8 sm:p-11 min-h-[250px] flex flex-col items-center justify-center relative">
+        <span class="ornament ornament-tl"></span>
+        <span class="ornament ornament-tr"></span>
+        <span class="ornament ornament-bl"></span>
+        <span class="ornament ornament-br"></span>
+
+        <div id="reasonContent" class="reason-fade space-y-4">
+          <div id="reasonBadge" class="text-2xl text-amber-300/90">✨</div>
+          <p id="reasonAr" dir="rtl" class="font-ar-serif text-2xl sm:text-3xl md:text-4xl text-amber-50 leading-relaxed"></p>
+          <p id="reasonEn" class="font-en-serif italic text-sm sm:text-lg text-rose-100/85 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-7">
+        <button id="prevReasonBtn" class="glass-card rounded-full px-4 py-2.5 text-xs sm:text-sm text-amber-100 hover:border-amber-300/60 transition">
+          ← Previous / السابق
+        </button>
+        <button id="autoPlayBtn" class="glass-card rounded-full px-4 py-2.5 text-xs sm:text-sm text-amber-200 hover:border-amber-300/60 transition">
+          ▶ Auto / تلقائي
+        </button>
+        <button id="shuffleReasonBtn" class="glass-card rounded-full px-4 py-2.5 text-xs sm:text-sm text-rose-200 hover:border-rose-300/60 transition">
+          ⇄ Shuffle / عشوائي
+        </button>
+        <button id="nextReasonBtn" class="glass-card rounded-full px-4 py-2.5 text-xs sm:text-sm text-amber-100 hover:border-amber-300/60 transition">
+          Next / التالي →
+        </button>
+      </div>
+
+      <button id="viewAllBtn" class="mt-4 text-xs font-ar-sans text-amber-200/75 hover:text-amber-200 underline underline-offset-4 transition">
+        View all 100 reasons / شوفي الـ 100 سبب كلهم
+      </button>
+
+      <!-- Prominent Next Chapter Button -->
+      <button id="toChapter3Btn" class="gold-btn mt-9 rounded-full px-7 py-3.5 text-sm sm:text-base font-ar-sans font-semibold flex items-center justify-center gap-2">
+        <span dir="rtl">الخطوة التالية: شوفي مفاجأتك • Next ✨</span>
+      </button>
+    </div>
+
+    <!-- Modal: View All 100 Reasons -->
+    <div id="allReasonsModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-lg hidden items-center justify-center p-4">
+      <div class="glass-card w-full max-w-4xl max-h-[85vh] rounded-3xl flex flex-col overflow-hidden">
+        <div class="px-6 py-4 border-b border-amber-200/20 flex items-center justify-between">
+          <h3 dir="rtl" class="font-ar-serif text-2xl text-amber-100">All 100 Reasons • كل الـ 100 سبب 💕</h3>
+          <button id="closeModalBtn" class="text-amber-100/70 hover:text-amber-100 text-2xl leading-none px-2">&times;</button>
+        </div>
+        <div id="allReasonsGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 3: EXPLODING STAR -> STARDUST HEART -> ENVELOPE & LOVE LETTER
+       ====================================================================== -->
+  <section id="chapter3" class="chapter">
+    <canvas id="heartCanvas" class="bg-canvas" style="pointer-events: auto; cursor: pointer;"></canvas>
+
+    <!-- Floating Prompt Before Explosion -->
+    <div id="starPrompt" class="fixed inset-0 z-20 flex flex-col items-center justify-end pb-20 sm:pb-24 pointer-events-none transition-opacity duration-500">
+      <p dir="rtl" class="font-ar-serif text-2xl sm:text-3xl text-amber-100 text-glow">إلمسي الشاشة عشان النجمة تنفجر ✨</p>
+      <p class="font-en-serif italic text-xs sm:text-sm text-rose-200/80 mt-1">Tap anywhere to see what's in my heart</p>
+    </div>
+
+    <!-- Wax-Sealed Envelope Appearing Inside the Stardust Heart -->
+    <div id="envelopeWrapper" class="fixed inset-0 z-20 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
+      <div class="pointer-events-auto flex flex-col items-center gap-4 mt-2">
+        <button id="envelopeBtn" class="envelope-btn pulse-gentle" aria-label="Open the letter" style="pointer-events: none;">
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">❤</span>
+          <span class="absolute bottom-2 left-0 right-0 text-center font-ar-sans text-[10px] text-amber-900/80">لـ نونتي</span>
+        </button>
+        <p dir="rtl" class="font-ar-sans text-xs sm:text-sm text-amber-100/95 bg-slate-950/60 backdrop-blur-md border border-amber-200/25 rounded-full px-4 py-1.5 shadow-lg">
+          اضغطي لفتح الجواب • Tap to open 💌
+        </p>
+      </div>
+    </div>
+
+    <!-- Full Scrollable Love Letter + Verbatim Arabic Poem Overlay -->
+    <div id="letterOverlay" class="fixed inset-0 z-30 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
+      <div class="glass-card relative w-full max-w-3xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col">
+        <span class="ornament ornament-tl"></span>
+        <span class="ornament ornament-tr"></span>
+        <span class="ornament ornament-bl"></span>
+        <span class="ornament ornament-br"></span>
+
+        <div class="px-6 pt-6 pb-3 flex items-center justify-between border-b border-amber-200/15">
+          <div>
+            <h2 dir="rtl" class="font-ar-serif text-2xl sm:text-3xl text-amber-100">رسالة من قلبي لـ نونتي (My Nono)</h2>
+            <p class="font-en-sans text-xs sm:text-sm text-rose-200/80">5 years, a second chance, and no rush—just care</p>
+          </div>
+          <button id="closeLetterBtn" class="text-amber-100/65 hover:text-amber-100 text-2xl px-2">&times;</button>
+        </div>
+
+        <div class="overflow-y-auto px-6 sm:px-10 py-6 sm:py-8 space-y-8">
+          <!-- Long Heartfelt Bilingual Letter -->
+          <div dir="rtl" class="font-ar-serif text-lg sm:text-2xl text-amber-50/95 leading-loose space-y-4 text-right">
+            <p class="text-amber-200 font-bold">نونتي الغالية، يا صاحبة الـ 5 سنين ذكريات،</p>
+            <p>
+              يمكن حكايتنا عدّت بفترة بُعد وفراق قبل كده، ويمكن الدنيا لفت بينا ورجّعتنا تاني في وقت إنتي فيه تعبانة وشايلة هموم كتير وبتحاولي تتعافي وتستعيدي نفسك. عشان كده، أنا مش هنا عشان أضغط عليكي ولا عشان أستعجل أي خطوة أو مسميات.
+            </p>
+            <p>
+              أنا عارف إن قلبك عدّى بكتير، وإنك محتاجة وقتك وهدوئك وراحتك. كل اللي عايز أقولهولك إني موجود جنبك بصدق—من غير شروط ولا استعجال. خدي كل الوقت اللي تحتاجيه عشان تطيبي، وتنسي كل اللي وجعك، وافتكري دايماً إن وجودك عندي غالي جداً وإنك تستاهلي كل الأمان والراحة في الدنيا.
+            </p>
+          </div>
+
+          <div dir="ltr" class="font-en-serif text-base sm:text-xl text-rose-100/90 leading-relaxed space-y-4 text-left border-t border-amber-200/15 pt-6">
+            <p class="text-amber-200 font-semibold italic">My Nono,</p>
+            <p>
+              Our story has lived through five whole years, including a chapter where we walked away—and yet somehow life brought us right back into each other's orbit. I know we aren't officially taken right now, and I know your heart has been carrying way too much pain while you try to heal.
+            </p>
+            <p>
+              So please hear me when I say this: there is zero rush and zero pressure from me. Take all the time and space you need to breathe and recover. I just wanted you to have a quiet place that reminds you how deeply you matter, that you don't have to carry everything alone, and that I'm genuinely proud of how strong you are.
+            </p>
+          </div>
+
+          <!-- Golden Divider -->
+          <div class="flex items-center justify-center gap-3 text-amber-300/80 py-2">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/50"></span>
+            <span class="text-sm">✦ ♥ ✦</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/50"></span>
+          </div>
+
+          <!-- Verbatim Arabic Poem -->
+          <div dir="rtl" class="rounded-2xl bg-slate-950/55 border border-amber-300/25 px-5 sm:px-8 py-7 text-center shadow-inner">
+            <p class="font-ar-serif text-xl sm:text-2xl md:text-[26px] text-amber-100 leading-[2.3] whitespace-pre-line">
+قد نذرت عيوني ألاّ تري سواك
+رقيقة الخُطي جميلة ما احلاك
+قد نذرت لك قلبِ ودقاته يهواك
+تهون الدنيا و كل شئ عند لقاك
+علي سبيل العشق اعطني يداك
+قد نذرت لك العمر يهون فداك
+علي سبيل الاشتياق ضمني بهواك
+اشتاق اليك و تسعد عيني لرؤياك
+اطمئني فالفرح سيسكن عيناك
+احبك قلبي فكيف عقلي ينساك
+            </p>
+
+            <div class="my-5 text-amber-300/70 tracking-[0.2em] text-xs select-none">
+              ***************************
+            </div>
+
+            <p class="font-ar-serif text-xl sm:text-2xl md:text-[26px] text-amber-100 leading-[2.3] whitespace-pre-line">
+علي سبيل الدلال انتي اميرتي
+قد نذرت مستقبلِ لك و معك
+علي سبيل المزح انتي سنفورتي
+ابتسمي لا اريد ان اري دمعك
+معشوقتي جميلتي يا صغيرتي
+اينما تمضي لا شك قلبي يتبعك
+ان داقت بك الدنيا و انطفئتي
+بين ذراعي علي صدري مرجعك
+انظر لك و عيونك هي ملهمتي
+انثر لك شعراً أُطرب به سمعك
+            </p>
+
+            <div class="mt-5 text-amber-300/70 tracking-[0.2em] text-xs select-none">
+              **************************
+            </div>
+          </div>
+
+          <!-- Continue to Chapter 4 Button -->
+          <div class="pt-4 text-center">
+            <button id="toChapter4Btn" class="gold-btn rounded-full px-7 py-3.5 text-sm sm:text-base font-ar-sans font-semibold inline-flex items-center gap-2">
+              <span dir="rtl">كمّلي رحلتنا فوق النيل • Over the Nile 🏮</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 4: LANTERNS OVER THE NILE (FINALE)
+       ====================================================================== -->
+  <section id="chapter4" class="chapter">
+    <canvas id="nileCanvas" class="bg-canvas" style="pointer-events: auto; cursor: pointer;"></canvas>
+
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pointer-events-none">
+      <!-- Hero -->
+      <div class="min-h-screen flex flex-col items-center justify-center text-center pt-16 pb-16">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-slate-950/40 backdrop-blur-md px-4 py-1.5 text-xs text-amber-200/90">
+          <span class="font-en-sans">5 Years</span>
+          <span class="opacity-50">•</span>
+          <span dir="rtl" class="font-ar-sans text-sm">بداية جديدة على مهلك</span>
+        </div>
+
+        <h1 class="text-glow font-en-serif text-4xl sm:text-5xl md:text-6xl text-amber-50 leading-tight">
+          For My Nono <span class="font-ar-serif text-amber-200">(نونتي)</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-sm sm:text-base text-amber-50/85 space-y-1">
+          <span class="block font-en-sans text-rose-100/80">Tap anywhere in the sky to release a wish for peace &amp; healing</span>
+          <span dir="rtl" class="block font-ar-sans text-amber-100/90 text-base">اضغطي في أي مكان في السما عشان تطلعي فانوس للراحة والأمان</span>
+        </p>
+
+        <div class="mt-12 text-amber-200/75 text-xs font-ar-sans">
+          ↓ انزلي لتحت عشان تشوفي كروت حكايتنا • Scroll down ↓
+        </div>
+      </div>
+
+      <!-- 4 Safe-Harbor Keepsake Cards -->
+      <div class="py-12 sm:py-16">
+        <div class="text-center mb-10">
+          <h3 dir="rtl" class="font-ar-serif text-3xl sm:text-4xl text-amber-200/95 text-glow">Our Quiet Harbor • بر الأمان</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article class="pointer-events-auto memory-card glass-card rounded-2xl p-6 cursor-pointer" data-wish="5 Years / 5 سنين">
+            <div class="flex items-start justify-between">
+              <div>
+                <h5 class="font-en-serif text-2xl text-amber-100">Life Brought Us Back</h5>
+                <h6 dir="rtl" class="font-ar-serif text-xl text-amber-200/90">الدنيا رجّعتنا تاني</h6>
+              </div>
+              <span class="text-amber-300/80 text-xl">✦</span>
+            </div>
+            <div class="card-body border-t border-amber-200/15 pt-3 space-y-2">
+              <p class="font-en-sans text-xs sm:text-sm text-rose-100/85">We broke up once, but after 5 years of history, life still found a way to cross our paths again.</p>
+              <p dir="rtl" class="font-ar-sans text-sm text-amber-100/90">بعد ما افترقنا مرة، الدنيا لفت ورجّعتنا تاني بعد عشرة 5 سنين ما تتنسيش.</p>
+            </div>
+          </article>
+
+          <article class="pointer-events-auto memory-card glass-card rounded-2xl p-6 cursor-pointer" data-wish="No Rush / على مهلك">
+            <div class="flex items-start justify-between">
+              <div>
+                <h5 class="font-en-serif text-2xl text-amber-100">No Labels, No Rush</h5>
+                <h6 dir="rtl" class="font-ar-serif text-xl text-amber-200/90">من غير استعجال ولا ضغط</h6>
+              </div>
+              <span class="text-amber-300/80 text-xl">✦</span>
+            </div>
+            <div class="card-body border-t border-amber-200/15 pt-3 space-y-2">
+              <p class="font-en-sans text-xs sm:text-sm text-rose-100/85">Even if we aren't taken yet, I respect your pace. You never owe me a rushed answer.</p>
+              <p dir="rtl" class="font-ar-sans text-sm text-amber-100/90">حتى وإحنا لسه مش مرتبطين رسمي، أنا محترم وقتك وراحتك ومش مستعجل أي حاجة.</p>
+            </div>
+          </article>
+
+          <article class="pointer-events-auto memory-card glass-card rounded-2xl p-6 cursor-pointer" data-wish="Healing / ربنا يطمن قلبك">
+            <div class="flex items-start justify-between">
+              <div>
+                <h5 class="font-en-serif text-2xl text-amber-100">While You Heal</h5>
+                <h6 dir="rtl" class="font-ar-serif text-xl text-amber-200/90">وإنتي بتتعافي</h6>
+              </div>
+              <span class="text-amber-300/80 text-xl">✦</span>
+            </div>
+            <div class="card-body border-t border-amber-200/15 pt-3 space-y-2">
+              <p class="font-en-sans text-xs sm:text-sm text-rose-100/85">You've been hurting emotionally for so long. I just want to be a gentle presence that makes your days lighter.</p>
+              <p dir="rtl" class="font-ar-sans text-sm text-amber-100/90">عارف إنك موجوعة وتعبانة نفسياً، ونفسي أكون سبب هدوء وراحة يخفف عليكي الأيام.</p>
+            </div>
+          </article>
+
+          <article class="pointer-events-auto memory-card glass-card rounded-2xl p-6 cursor-pointer" data-wish="Always Here / دايماً جنبك">
+            <div class="flex items-start justify-between">
+              <div>
+                <h5 class="font-en-serif text-2xl text-amber-100">Always in Your Corner</h5>
+                <h6 dir="rtl" class="font-ar-serif text-xl text-amber-200/90">دايماً في ضهرك</h6>
+              </div>
+              <span class="text-amber-300/80 text-xl">✦</span>
+            </div>
+            <div class="card-body border-t border-amber-200/15 pt-3 space-y-2">
+              <p class="font-en-sans text-xs sm:text-sm text-rose-100/85">Whether today is bright or heavy, you don't have to face it all by yourself anymore.</p>
+              <p dir="rtl" class="font-ar-sans text-sm text-amber-100/90">سواء يومك حلو أو تقيل، مش مضطرة تعدّي بكل حاجة لوحدك تاني.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Custom Wish Lantern Input -->
+      <div class="py-12 pb-24">
+        <div class="pointer-events-auto glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto text-center">
+          <h3 dir="rtl" class="font-ar-serif text-2xl sm:text-3xl text-amber-100">طلّعي فانوس بأمنيتك • Send a Wish Lantern</h3>
+          <p dir="rtl" class="font-ar-sans text-xs sm:text-sm text-amber-100/75 mt-1">
+            اكتبي أي حاجة نفسك فيها أو تريح قلبك وشوفيها بتطير فوق النيل
+          </p>
+          <form id="wishForm" class="mt-5 flex flex-col sm:flex-row gap-3">
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="42"
+              placeholder="Write a wish... / اكتبي أمنية..."
+              class="flex-1 rounded-xl bg-slate-950/70 border border-amber-200/25 px-4 py-3 text-sm text-amber-50 placeholder-amber-100/35 focus:outline-none focus:border-amber-300/70"
+            />
+            <button type="submit" class="gold-btn rounded-xl px-5 py-3 text-xs sm:text-sm font-ar-sans font-semibold whitespace-nowrap">
+              Release / أطلقي 🏮
+            </button>
+          </form>
+        </div>
+
+        <footer class="mt-14 text-center space-y-2">
+          <p dir="rtl" class="font-ar-serif text-xl text-amber-200/90">Take your time, My Nono (نونتي) — I'm here with honesty &amp; care 💕</p>
+          <p class="text-[11px] text-amber-100/40">5 Years • A Gentle New Chapter &bull; Lanterns over the Nile</p>
+          <button id="footerReplayBtn" class="pointer-events-auto mt-3 text-xs font-ar-sans text-amber-200/75 hover:text-amber-200 underline underline-offset-4">
+            ↺ Replay from the beginning / أعيدي الرحلة من الأول
+          </button>
+        </footer>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // CHAPTER 1: GOLDEN DUST CANVAS & PASSWORD GATE (1003)
+      // =========================================================================
+      const TRACKS = {
+        1: document.getElementById("audio1"), // موسيقى صفحة الباسورد
+        2: document.getElementById("audio2"), // أغنية الـ 100 سبب
+        3: document.getElementById("audio3"), // موسيقى النجمة والشعر
+        4: document.getElementById("audio4"), // أغنية فوانيس النيل
+      };
+      const TARGET_VOLUME = 0.65;
+      let isMuted = false;
+      let audioUnlocked = false;
+      let activeTrackNum = null;
+      const muteToggleBtn = document.getElementById("muteToggleBtn");
+
+      function fadeVolume(audio, targetVol, durationMs = 900) {
+        if (!audio) return;
+        const startVol = audio.volume;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / durationMs);
+          audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * progress));
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else if (targetVol === 0) {
+            audio.pause();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function playChapterMusic(num) {
+        if (activeTrackNum === num) {
+          const cur = TRACKS[num];
+          if (cur && cur.paused && !isMuted) {
+            cur.volume = TARGET_VOLUME;
+            cur.play().catch(() => {});
+          }
+          return;
+        }
+
+        // Fade out previously playing track
+        if (activeTrackNum && TRACKS[activeTrackNum]) {
+          fadeVolume(TRACKS[activeTrackNum], 0, 750);
+        }
+
+        activeTrackNum = num;
+        const next = TRACKS[num];
+        if (!next || isMuted) return;
+
+        next.currentTime = 0;
+        next.volume = 0;
+        next.play()
+          .then(() => {
+            audioUnlocked = true;
+            fadeVolume(next, TARGET_VOLUME, 1000);
+          })
+          .catch(() => {
+            // Autoplay blocked until first user interaction
+          });
+      }
+
+      // Start Chapter 1 music on load (if allowed) or on the very first touch/click/key
+      function unlockFirstTrack() {
+        if (audioUnlocked) return;
+        audioUnlocked = true;
+        playChapterMusic(currentChapter);
+      }
+      playChapterMusic(1);
+      document.addEventListener("pointerdown", unlockFirstTrack, { once: true });
+      document.addEventListener("keydown", unlockFirstTrack, { once: true });
+
+      muteToggleBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        muteToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+        Object.values(TRACKS).forEach((a) => {
+          if (!a) return;
+          if (isMuted) {
+            a.pause();
+          }
+        });
+        if (!isMuted && activeTrackNum && TRACKS[activeTrackNum]) {
+          TRACKS[activeTrackNum].volume = TARGET_VOLUME;
+          TRACKS[activeTrackNum].play().catch(() => {});
+        }
+      });
+
+      // =========================================================================
+      // CHAPTER NAVIGATION & STATE
+      // =========================================================================
+      let currentChapter = 1;
+      const chapters = {
+        1: document.getElementById("chapter1"),
+        2: document.getElementById("chapter2"),
+        3: document.getElementById("chapter3"),
+        4: document.getElementById("chapter4"),
+      };
+      const topNav = document.getElementById("topNav");
+      const navDots = document.querySelectorAll(".nav-dot");
+
+      function goToChapter(num) {
+        currentChapter = num;
+        Object.keys(chapters).forEach((k) => {
+          chapters[k].classList.toggle("active", Number(k) === num);
+        });
+        navDots.forEach((dot) => {
+          const active = Number(dot.dataset.jump) === num;
+          dot.className = active
+            ? "nav-dot w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(245,201,122,0.8)] transition"
+            : "nav-dot w-2.5 h-2.5 rounded-full bg-amber-200/30 hover:bg-amber-300 transition";
+        });
+
+        if (num > 1) {
+          topNav.classList.remove("opacity-0", "pointer-events-none");
+        } else {
+          topNav.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        playChapterMusic(num);
+
+        if (num === 2) resizeReasonsCanvas();
+        if (num === 3) resetStarScene();
+        if (num === 4) {
+          chapters[4].scrollTop = 0;
+          initNileScene();
+        }
+      }
+
+      navDots.forEach((dot) => {
+        dot.addEventListener("click", () => goToChapter(Number(dot.dataset.jump)));
+      });
+      document.getElementById("replayAllBtn").addEventListener("click", () => {
+        resetPin();
+        goToChapter(1);
+      });
+      document.getElementById("footerReplayBtn").addEventListener("click", () => {
+        resetPin();
+        goToChapter(1);
+      });
+      document.getElementById("toChapter3Btn").addEventListener("click", () => goToChapter(3));
+      document.getElementById("toChapter4Btn").addEventListener("click", () => goToChapter(4));
+
+      // =========================================================================
+      // CHAPTER 1: GOLDEN DUST CANVAS & PASSWORD GATE (2206)
+      // =========================================================================
+      const dustCanvas = document.getElementById("dustCanvas");
+      const dCtx = dustCanvas.getContext("2d");
+      let dustParticles = [];
+
+      function resizeDust() {
+        dustCanvas.width = window.innerWidth;
+        dustCanvas.height = window.innerHeight;
+        dustParticles = Array.from({ length: 80 }, () => ({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: Math.random() * 1.8 + 0.4,
+          vy: -(0.15 + Math.random() * 0.35),
+          vx: (Math.random() - 0.5) * 0.25,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+      resizeDust();
+
+      function animateDust(t) {
+        if (currentChapter === 1) {
+          const w = dustCanvas.width, h = dustCanvas.height;
+          const g = dCtx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#040716");
+          g.addColorStop(1, "#12102a");
+          dCtx.fillStyle = g;
+          dCtx.fillRect(0, 0, w, h);
+
+          dustParticles.forEach((p) => {
+            p.y += p.vy;
+            p.x += p.vx;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
+            dCtx.fillStyle = `rgba(245, 201, 122, ${alpha})`;
+            dCtx.beginPath();
+            dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            dCtx.fill();
+          });
+        }
+        requestAnimationFrame(animateDust);
+      }
+      requestAnimationFrame(animateDust);
+
+      const SECRET_PIN = "0101";
+      let enteredPin = "";
+      const pinDots = document.querySelectorAll("#pinDots .pin-dot");
+      const pinMessage = document.getElementById("pinMessage");
+      const lockCard = document.getElementById("lockCard");
+
+      function updatePinDots(isError = false) {
+        pinDots.forEach((dot, idx) => {
+          dot.classList.remove("filled", "error");
+          if (isError) {
+            dot.classList.add("error");
+          } else if (idx < enteredPin.length) {
+            dot.classList.add("filled");
+          }
+        });
+      }
+
+      function resetPin() {
+        enteredPin = "";
+        pinMessage.textContent = "";
+        updatePinDots(false);
+      }
+
+      function handlePinInput(digit) {
+        if (enteredPin.length >= 4) return;
+        enteredPin += digit;
+        pinMessage.textContent = "";
+        updatePinDots(false);
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === SECRET_PIN) {
+            pinMessage.style.color = "#f5c97a";
+            pinMessage.textContent = "أهلاً بيكي في مكانك الهادي يا نونتي • Welcome, Nono ✨";
+            setTimeout(() => {
+              goToChapter(2);
+            }, 650);
+          } else {
+            pinMessage.style.color = "#fda4b8";
+            pinMessage.textContent = "حاولي تاني يا نونتي • Try again, love 💕";
+            updatePinDots(true);
+            lockCard.classList.remove("shake");
+            void lockCard.offsetWidth;
+            lockCard.classList.add("shake");
+            setTimeout(() => {
+              enteredPin = "";
+              updatePinDots(false);
+            }, 650);
+          }
+        }
+      }
+
+      document.querySelectorAll(".keypad-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const action = btn.dataset.action;
+          if (key !== undefined) {
+            handlePinInput(key);
+          } else if (action === "clear") {
+            resetPin();
+          } else if (action === "back") {
+            enteredPin = enteredPin.slice(0, -1);
+            updatePinDots(false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (currentChapter !== 1) return;
+        if (e.key >= "0" && e.key <= "9") {
+          handlePinInput(e.key);
+        } else if (e.key === "Backspace") {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinDots(false);
+        } else if (e.key === "Escape") {
+          resetPin();
+        }
+      });
+
+      // =========================================================================
+      // CHAPTER 2: 100 REASONS (Bilingual AR + EN | 5 years, reunited, healing)
+      // =========================================================================
+      const REASONS = [
+        { ar: "عشان 5 سنين بينا لسه ليهم أثر دافي في قلبي.", en: "Because 5 years of history still hold a warm place in my heart.", cat: "5 Years / 5 سنين" },
+        { ar: "عشان بعد ما افترقنا مرة، الدنيا رجّعتنا تاني.", en: "Because even after breaking up once, life brought us back together.", cat: "Reunited / رجوعنا" },
+        { ar: "عشان إنتي نونتي الغالية اللي مفيش زيها.", en: "Because you are my Nono, and there is no one like you.", cat: "My Nono / نونتي" },
+        { ar: "عشان عارف إنك شايلة وجع كتير، ومش عايزك تشيليه لوحدك.", en: "Because I know you carry a lot of pain, and you shouldn't face it alone.", cat: "Healing / تعافيكي" },
+        { ar: "عشان مش بستعجل أي مسميات ولا بضغط عليكي.", en: "Because I'm not rushing labels or putting pressure on you.", cat: "Patience / على مهلك" },
+        { ar: "عشان قلبك الطيب يستاهل يرتاح ويطمن.", en: "Because your kind heart deserves to rest and feel safe.", cat: "Peace / هدوء" },
+        { ar: "عشان رغم كل اللي عدّيتي بيه لسه قوية وواقفة على رجلك.", en: "Because despite everything you've been through, you are still standing strong.", cat: "Strength / قوتك" },
+        { ar: "عشان لما تتكلمي معايا بحس إني في مكاني الصح.", en: "Because talking to you still feels like home.", cat: "Comfort / راحة" },
+        { ar: "عشان بنحاول نبدأ صفحة جديدة بهدوء وصدق.", en: "Because we're starting a new chapter gently and honestly.", cat: "New Chapter / بداية" },
+        { ar: "عشان ضحكتك الحقيقية لما تطلع من قلبك بتفرحني جداً.", en: "Because seeing you genuinely smile makes my whole day.", cat: "Your Smile / ضحكتك" },
+        { ar: "عشان عمري ما هنسى تفاصيل الـ 5 سنين اللي فاتوا.", en: "Because I'll never forget the memories of these past 5 years.", cat: "Memories / ذكرياتنا" },
+        { ar: "عشان وجودك في حياتي تاني نعمة حقيقية.", en: "Because having you back in my life is a real blessing.", cat: "Reunited / رجوعنا" },
+        { ar: "عشان لما تبقى الدنيا تقيلة عليكي، أنا موجود أسمعك.", en: "Because when life gets heavy, I'm here to listen.", cat: "Support / سند" },
+        { ar: "عشان خدي كل وقتك تتعافي وأنا هفضل محترم ده.", en: "Because you can take all the time you need to heal, and I respect that.", cat: "Patience / على مهلك" },
+        { ar: "عشان نضجك ووعيك بعد كل اللي مرّ عليكي.", en: "Because of how deeply you've grown through every storm.", cat: "Strength / قوتك" },
+        { ar: "عشان طريقتك الهادية في الكلام بتريح أعصابي.", en: "Because the calm in your voice settles my mind.", cat: "Peace / هدوء" },
+        { ar: "عشان تستاهلي حد يصون ثقتك وميوجعش قلبك أبداً.", en: "Because you deserve someone who protects your trust and never hurts you.", cat: "Safety / أمان" },
+        { ar: "عشان حتى وإحنا مش مرتبطين رسمي، غلاوتك عندي كبيرة.", en: "Because even without a label yet, you mean the world to me.", cat: "Honesty / صدق" },
+        { ar: "عشان عيونك اللي شايلة حكايات كتير تستاهل الفرح.", en: "Because your eyes have held too much sadness and deserve joy.", cat: "Healing / تعافيكي" },
+        { ar: "عشان كل مرة نضحك فيها سوا بننسى وجع الأيام.", en: "Because every laugh we share softens the hard days.", cat: "Comfort / راحة" },
+        { ar: "عشان صدقك وصراحتك حتى وإنتي موجوعة.", en: "Because you stay honest even when you're hurting.", cat: "Honesty / صدق" },
+        { ar: "عشان حنيتك اللي لسه موجودة رغم قسوة الدنيا.", en: "Because your heart stayed gentle even when life wasn't.", cat: "Kindness / طيبتك" },
+        { ar: "عشان الفراق علّمنا قيمة وجودنا في حياة بعض.", en: "Because time apart taught me how rare what we have truly is.", cat: "Reunited / رجوعنا" },
+        { ar: "عشان نفسي أكونلك مساحة آمنة من غير خوف ولا قلق.", en: "Because I want to be a safe space for you, free of fear.", cat: "Safety / أمان" },
+        { ar: "عشان كل تفصيلة صغيرة فيكي لسه فاكراها.", en: "Because I still remember all the little things about you.", cat: "Memories / ذكرياتنا" },
+        { ar: "عشان مش لازم تبقي قوية طول الوقت، ينفع ترتاحي.", en: "Because you don't have to be strong all the time—you can rest here.", cat: "Healing / تعافيكي" },
+        { ar: "عشان لما تغلطي أو تتعبي، هتلاقيني جنبك مش عليكي.", en: "Because on your hard days, I'm beside you—never against you.", cat: "Support / سند" },
+        { ar: "عشان ربنا ما بيجمعش اتنين تاني صدفة.", en: "Because life doesn't bring two people back together by accident.", cat: "Fate / نصيب" },
+        { ar: "عشان جمالك اللي باين في روحك قبل شكلك.", en: "Because your beauty shines from your soul first.", cat: "Your Soul / روحك" },
+        { ar: "عشان بحب أسمع يومك مهما كان بسيط أو متعب.", en: "Because I genuinely love hearing about your day, good or bad.", cat: "Care / اهتمام" },
+        { ar: "عشان عمرك ما هتكوني لوحدك طول ما أنا موجود.", en: "Because you won't have to carry it all alone anymore.", cat: "Support / سند" },
+        { ar: "عشان قلبك ده يستاهل يتشاف ويتقدّر بجد.", en: "Because your heart deserves to be truly seen and appreciated.", cat: "Value / تقدير" },
+        { ar: "عشان بنعرف نبدأ من جديد بهدوء وبخطوات صغيرة.", en: "Because we can take things one small, calm step at a time.", cat: "Patience / على مهلك" },
+        { ar: "عشان لما تبكي، دموعك غالية عليا جداً.", en: "Because your tears matter to me more than you know.", cat: "Care / اهتمام" },
+        { ar: "عشان ذكرياتنا الحلوة لسه قادرة تخليني أبتسم.", en: "Because our good memories still make me smile years later.", cat: "Memories / ذكرياتنا" },
+        { ar: "عشان إنتي أجدع وأرق قلب عرفته.", en: "Because you have the bravest, softest heart I know.", cat: "Kindness / طيبتك" },
+        { ar: "عشان مش طالب منك غير إنك تبقي كويسة ومرتاحة.", en: "Because all I really want for you right now is peace and healing.", cat: "Healing / تعافيكي" },
+        { ar: "عشان لما تتكلمي براحتك ومن غير تمثيل.", en: "Because you can be completely yourself with me, no pretending.", cat: "Safety / أمان" },
+        { ar: "عشان الدنيا بتتغير، بس معزّتك في قلبي ثابتة.", en: "Because seasons change, yet my care for you stays steady.", cat: "Loyalty / وفاء" },
+        { ar: "عشان كل خطوة بتاخديها في طريق تعافيكي بتفرحني.", en: "Because I'm genuinely proud of every step you take toward healing.", cat: "Strength / قوتك" },
+        { ar: "عشان بحترم حدودك ووقتك ومساحتك الخاصة.", en: "Because I respect your boundaries, your time, and your space.", cat: "Patience / على مهلك" },
+        { ar: "عشان صوتك لما تطمني بيطمن قلبي أنا كمان.", en: "Because when you feel okay, my heart feels lighter too.", cat: "Comfort / راحة" },
+        { ar: "عشان إنتي صاحبة الـ 5 سنين اللي مابتتعوضش.", en: "Because five years with you is something irreplaceable.", cat: "5 Years / 5 سنين" },
+        { ar: "عشان لو احتجتي سكوت، هسكت جنبك براحة.", en: "Because if you just need quiet, I'll sit with you in peace.", cat: "Peace / هدوء" },
+        { ar: "عشان تستاهلي أيام أهدى وأحلى من كل اللي فات.", en: "Because you deserve calmer, brighter days than the ones behind you.", cat: "Hope / أمل" },
+        { ar: "عشان مش هسيبك تواجهي تعبك النفسي لوحدك.", en: "Because you don't have to fight your emotional battles alone.", cat: "Support / سند" },
+        { ar: "عشان روحك النقية اللي لسه محتفظة بجمالها.", en: "Because your spirit kept its warmth through everything.", cat: "Your Soul / روحك" },
+        { ar: "عشان لما بنرجع نتكلم، الوقت بيعدّي بسرعة.", en: "Because whenever we talk, time still flies.", cat: "Comfort / راحة" },
+        { ar: "عشان بحبك كإنسانة قبل أي ارتباط أو مسميات.", en: "Because I care for you as a person, before any title or label.", cat: "Honesty / صدق" },
+        { ar: "عشان كل صعب هيعدّي وهترجعي تضحكي من قلبك.", en: "Because this pain will pass, and your laugh will come back.", cat: "Hope / أمل" },
+        { ar: "عشان نونتي مش مجرد اسم، دي ذكريات وحكاية عمر.", en: "Because 'Nono' isn't just a nickname—it's a whole story.", cat: "My Nono / نونتي" },
+        { ar: "عشان الصراحة بينا أهم من أي كلام مزوّق.", en: "Because real honesty matters more than pretty words.", cat: "Honesty / صدق" },
+        { ar: "عشان لما تحتاجي تتفضفضي، أنا هنا من غير ما أحكم عليكي.", en: "Because you can vent to me without ever feeling judged.", cat: "Safety / أمان" },
+        { ar: "عشان رجوعنا لبعض فرصة نصلّح ونهدّي كل اللي فات.", en: "Because crossing paths again is a chance for gentler days.", cat: "Reunited / رجوعنا" },
+        { ar: "عشان إنتي تستاهلي حب هادي، مش حب يتعبك.", en: "Because you deserve a gentle love, never one that exhausts you.", cat: "Peace / هدوء" },
+        { ar: "عشان بخاف عليكي من أي كلمة أو موقف يضايقك.", en: "Because I genuinely want to shield you from needless hurt.", cat: "Care / اهتمام" },
+        { ar: "عشان حتى في الأيام الوحشة، لسه بتحاولي.", en: "Because even on your worst days, you keep trying.", cat: "Strength / قوتك" },
+        { ar: "عشان بدعي ربنا دايماً يطمن قلبك ويرزقك الراحة.", en: "Because I quietly pray for your peace every single day.", cat: "Prayers / دعاء" },
+        { ar: "عشان مفيش حد يستاهل السند والاحترام قدك.", en: "Because no one deserves kindness and respect more than you.", cat: "Value / تقدير" },
+        { ar: "عشان لما بتفتحي قلبك ليا بحس بمسؤولية وأمانة.", en: "Because when you open up to me, I treat it as sacred.", cat: "Trust / ثقة" },
+        { ar: "عشان 5 سنين عدّوا وعلمونا إننا نقدر نحافظ على بعض.", en: "Because five years taught us how much gentleness matters.", cat: "5 Years / 5 سنين" },
+        { ar: "عشان ضحكتك العفوية أحلى صوت ممكن أسمعه.", en: "Because your effortless laugh is still my favorite sound.", cat: "Your Smile / ضحكتك" },
+        { ar: "عشان مش لازم تبقي تمام عشان تفضلي غالية عندي.", en: "Because you don't have to be okay to still be deeply loved.", cat: "Healing / تعافيكي" },
+        { ar: "عشان وجودك بيخلي الأيام العادية ليها معنى.", en: "Because you give ordinary days a quiet kind of meaning.", cat: "Comfort / راحة" },
+        { ar: "عشان بحترم كل لحظة تعب ومرّيتي بيها لوحدك.", en: "Because I honor everything you survived quietly on your own.", cat: "Strength / قوتك" },
+        { ar: "عشان لو هتاخدي خطوة لقدام، أنا معاكِ وبهدوء.", en: "Because whenever you're ready to move forward, I'm right here.", cat: "Patience / على مهلك" },
+        { ar: "عشان قلبك الطيب دايماً بيغلب أي زعل.", en: "Because your kindness always shines brighter than any hurt.", cat: "Kindness / طيبتك" },
+        { ar: "عشان فكرة إنك موجودة في الدنيا بتطمني.", en: "Because just knowing you're in my corner brings me peace.", cat: "Peace / هدوء" },
+        { ar: "عشان عمري ما هستسهل وجعك ولا هقلل منه.", en: "Because I will never minimize or brush off what you feel.", cat: "Safety / أمان" },
+        { ar: "عشان بنقدر نتكلم بصراحة عن خوفنا ومن غير كسوف.", en: "Because we can talk honestly about our fears without hiding.", cat: "Honesty / صدق" },
+        { ar: "عشان تستاهلي حد يختارك بهدوء كل يوم.", en: "Because you deserve to be chosen gently, without chaos.", cat: "Hope / أمل" },
+        { ar: "عشان إنتي أرقى وأحن بنت شفتها في حياتي.", en: "Because you are the gentlest soul I have ever known.", cat: "Your Soul / روحك" },
+        { ar: "عشان حتى البُعد ما مسحش غلاوتك من قلبي.", en: "Because even distance couldn't erase how much you matter.", cat: "Reunited / رجوعنا" },
+        { ar: "عشان بحب طريقتك لما تهتمي بأصغر التفاصيل.", en: "Because I adore how deeply you care about the little things.", cat: "Care / اهتمام" },
+        { ar: "عشان الأيام الجاية بإذن الله هتكون أحلى وأهدى.", en: "Because I truly believe calmer, brighter days are coming for you.", cat: "Hope / أمل" },
+        { ar: "عشان لما تتعبي، نامي وارتاحي ومن غير تفكير زيادة.", en: "Because when you're drained, you deserve rest without guilt.", cat: "Healing / تعافيكي" },
+        { ar: "عشان وجودي معاكي دلوقتي صادق ومن القلب.", en: "Because my presence here is completely real and from the heart.", cat: "Honesty / صدق" },
+        { ar: "عشان إنتي دايماً في بالي وفي دعائي.", en: "Because you're always in my thoughts and in my prayers.", cat: "Prayers / دعاء" },
+        { ar: "عشان كل مرة نبدأ من تاني بتبقى أوعى وأهدى.", en: "Because this second chance feels wiser and much calmer.", cat: "New Chapter / بداية" },
+        { ar: "عشان قيمتك عندي أكبر من أي ظروف أو وقت.", en: "Because your worth to me is bigger than timing or circumstance.", cat: "Value / تقدير" },
+        { ar: "عشان نفسي أشوفك مرتاحة ومبسوطة من قلبك بجد.", en: "Because I just want to see you genuinely happy and light again.", cat: "Healing / تعافيكي" },
+        { ar: "عشان بحب إنك حقيقية وما بتمثليش.", en: "Because you are refreshingly real and never fake.", cat: "Honesty / صدق" },
+        { ar: "عشان الدفا اللي في قلبك ما يتوصفش.", en: "Because the warmth in your heart is hard to put into words.", cat: "Kindness / طيبتك" },
+        { ar: "عشان بنعدّي الصعب سوا حتى لو بكلمة طيبة.", en: "Because even a kind word between us makes hard days softer.", cat: "Support / سند" },
+        { ar: "عشان إنتي تستاهلي بداية جديدة مفيهاش خوف.", en: "Because you deserve a fresh start with no fear attached.", cat: "New Chapter / بداية" },
+        { ar: "عشان 5 سنين ما كانوا شوية أبداً.", en: "Because five years of us was never a small thing.", cat: "5 Years / 5 سنين" },
+        { ar: "عشان ببقى فرحان جداً لما تبتسمي بعد يوم طويل.", en: "Because seeing you smile after a long day is everything.", cat: "Your Smile / ضحكتك" },
+        { ar: "عشان ثقتك عندي أمانة هصونها دايماً.", en: "Because your trust is something I will always guard carefully.", cat: "Trust / ثقة" },
+        { ar: "عشان إنتي أقوى بكتير من كل اللي بيوجعك.", en: "Because you are far stronger than everything hurting you right now.", cat: "Strength / قوتك" },
+        { ar: "عشان لما تحتاجي مساحة، هتلاقيني متفهم وصبور.", en: "Because when you need space, I'll meet you with patience.", cat: "Patience / على مهلك" },
+        { ar: "عشان وجودك في حياتي بيخليها أهدى وأجمل.", en: "Because your presence makes life feel softer and kinder.", cat: "Peace / هدوء" },
+        { ar: "عشان ربنا يعوضك عن كل يوم تقيل عدّى عليكي.", en: "Because you deserve goodness for every heavy day you endured.", cat: "Hope / أمل" },
+        { ar: "عشان مهما كان القرار إيه بكرة، احترامي ليكي ثابت.", en: "Because no matter what tomorrow holds, my respect for you stays.", cat: "Loyalty / وفاء" },
+        { ar: "عشان حكايتنا لسه فيها كلام حلو يستاهل يتقال.", en: "Because our story still has gentle chapters left to write.", cat: "New Chapter / بداية" },
+        { ar: "عشان إنتي نونتي اللي بحترمها وبعزها من قلبي.", en: "Because you are my Nono, deeply respected and cared for.", cat: "My Nono / نونتي" },
+        { ar: "عشان تستاهلي قلب يطمنك مش يقلقك.", en: "Because you deserve a heart that calms yours, not worries it.", cat: "Safety / أمان" },
+        { ar: "عشان كل لحظة هدوء معاكي تسوى الدنيا.", en: "Because every quiet moment with you is worth the world.", cat: "Comfort / راحة" },
+        { ar: "عشان لو هتستني نفسك تطيبي، أنا كمان بستنى معاكِ بهدوء.", en: "Because while you wait to heal, I'm here patiently beside you.", cat: "Patience / على مهلك" },
+        { ar: "عشان مهما حصل، إنتي أغلى من أي خلاف فات.", en: "Because you matter far more than any past goodbye.", cat: "Reunited / رجوعنا" },
+        { ar: "ولكل اللي جاي: على مهلك يا نونتي… أنا جنبك بصدق وأمان.", en: "And for whatever comes next: take your time, Nono—I'm here with honesty and care.", cat: "Always / دايماً" },
+      ];
+
+      let reasonIdx = 0;
+      let autoPlayTimer = null;
+      const reasonAr = document.getElementById("reasonAr");
+      const reasonEn = document.getElementById("reasonEn");
+      const reasonCounter = document.getElementById("reasonCounter");
+      const reasonCategory = document.getElementById("reasonCategory");
+      const reasonProgressBar = document.getElementById("reasonProgressBar");
+      const reasonContent = document.getElementById("reasonContent");
+      const reasonsCanvas = document.getElementById("reasonsCanvas");
+      const rCtx = reasonsCanvas.getContext("2d");
+      let rStars = [];
+
+      function resizeReasonsCanvas() {
+        reasonsCanvas.width = window.innerWidth;
+        reasonsCanvas.height = window.innerHeight;
+        rStars = Array.from({ length: 75 }, () => ({
+          x: Math.random() * reasonsCanvas.width,
+          y: Math.random() * reasonsCanvas.height,
+          r: Math.random() * 1.5 + 0.3,
+          p: Math.random() * 6.28,
+        }));
+      }
+      let rBurst = [];
+      function spawnReasonBurst() {
+        const cx = reasonsCanvas.width * 0.5, cy = reasonsCanvas.height * 0.48;
+        for (let i = 0; i < 18; i++) {
+          const a = Math.random() * Math.PI * 2, s = 1.5 + Math.random() * 3.5;
+          rBurst.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: 1.5 + Math.random() * 2 });
+        }
+      }
+      function animateReasonsBg(t) {
+        if (currentChapter === 2) {
+          const w = reasonsCanvas.width, h = reasonsCanvas.height;
+          const g = rCtx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#05081a");
+          g.addColorStop(1, "#11102a");
+          rCtx.fillStyle = g;
+          rCtx.fillRect(0, 0, w, h);
+          rStars.forEach((s) => {
+            const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.p));
+            rCtx.fillStyle = `rgba(255,236,196,${a})`;
+            rCtx.beginPath(); rCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); rCtx.fill();
+          });
+          for (let i = rBurst.length - 1; i >= 0; i--) {
+            const b = rBurst[i]; b.x += b.vx; b.y += b.vy; b.life -= 0.03;
+            if (b.life <= 0) { rBurst.splice(i, 1); continue; }
+            rCtx.fillStyle = `rgba(245,201,122,${b.life})`;
+            rCtx.beginPath(); rCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); rCtx.fill();
+          }
+        }
+        requestAnimationFrame(animateReasonsBg);
+      }
+      requestAnimationFrame(animateReasonsBg);
+
+      function showReason(idx, burst = true) {
+        reasonIdx = (idx + REASONS.length) % REASONS.length;
+        const item = REASONS[reasonIdx];
+        reasonContent.classList.add("switching");
+        if (burst) spawnReasonBurst();
+        setTimeout(() => {
+          reasonAr.textContent = item.ar;
+          reasonEn.textContent = item.en;
+          reasonCategory.textContent = item.cat;
+          reasonCounter.textContent = `${String(reasonIdx + 1).padStart(2, "0")} / ${REASONS.length}`;
+          reasonProgressBar.style.width = `${((reasonIdx + 1) / REASONS.length) * 100}%`;
+          reasonContent.classList.remove("switching");
+        }, 180);
+      }
+      showReason(0, false);
+
+      document.getElementById("prevReasonBtn").addEventListener("click", () => showReason(reasonIdx - 1));
+      document.getElementById("nextReasonBtn").addEventListener("click", () => showReason(reasonIdx + 1));
+      document.getElementById("shuffleReasonBtn").addEventListener("click", () => {
+        showReason(Math.floor(Math.random() * REASONS.length));
+      });
+      const autoPlayBtn = document.getElementById("autoPlayBtn");
+      autoPlayBtn.addEventListener("click", () => {
+        if (autoPlayTimer) {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = null;
+          autoPlayBtn.textContent = "▶ تلقائي";
+        } else {
+          autoPlayTimer = setInterval(() => showReason(reasonIdx + 1), 3600);
+          autoPlayBtn.textContent = "⏸ إيقاف";
+        }
+      });
+
+      // Populate View All 100 Modal
+      const allReasonsModal = document.getElementById("allReasonsModal");
+      const allReasonsGrid = document.getElementById("allReasonsGrid");
+      REASONS.forEach((r, i) => {
+        const el = document.createElement("div");
+        el.className = "rounded-2xl bg-slate-950/55 border border-amber-200/15 p-4 text-right hover:border-amber-300/45 transition cursor-pointer";
+        el.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-amber-300/80 mb-1.5">
+            <span class="font-ar-sans">${r.cat}</span>
+            <span class="font-en-sans font-semibold">#${String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <p dir="rtl" class="font-ar-sans text-sm text-amber-50 leading-relaxed">${r.ar}</p>
+          <p class="font-en-serif italic text-xs text-rose-200/80 mt-1 text-left">${r.en}</p>
+        `;
+        el.addEventListener("click", () => {
+          showReason(i);
+          allReasonsModal.classList.add("hidden");
+          allReasonsModal.classList.remove("flex");
+        });
+        allReasonsGrid.appendChild(el);
+      });
+      document.getElementById("viewAllBtn").addEventListener("click", () => {
+        allReasonsModal.classList.remove("hidden");
+        allReasonsModal.classList.add("flex");
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        allReasonsModal.classList.add("hidden");
+        allReasonsModal.classList.remove("flex");
+      });
+
+      // =========================================================================
+      // CHAPTER 3: EXPLODING STAR -> STARDUST HEART -> WAX-SEALED ENVELOPE
+      // =========================================================================
+      const heartCanvas = document.getElementById("heartCanvas");
+      const hCtx = heartCanvas.getContext("2d");
+      const starPrompt = document.getElementById("starPrompt");
+      const envelopeWrapper = document.getElementById("envelopeWrapper");
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const letterOverlay = document.getElementById("letterOverlay");
+
+      let starPhase = "idle"; // idle -> exploding -> forming -> formed
+      let phaseTime = 0;
+      let starParticles = [];
+      let bgStarsH = [];
+
+      function getHeartTarget(idx, total, cx, cy, scale) {
+        const t = (idx / total) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        return { x: cx + x * scale, y: cy + y * scale };
+      }
+
+      function resetStarScene() {
+        heartCanvas.width = window.innerWidth;
+        heartCanvas.height = window.innerHeight;
+        starPhase = "idle";
+        phaseTime = 0;
+        starParticles = [];
+        starPrompt.style.opacity = "1";
+        envelopeWrapper.style.opacity = "0";
+        envelopeWrapper.style.pointerEvents = "none";
+        envelopeBtn.style.pointerEvents = "none";
+        envelopeBtn.classList.remove("opened");
+        letterOverlay.classList.add("hidden");
+        letterOverlay.classList.remove("flex");
+        bgStarsH = Array.from({ length: 120 }, () => ({
+          x: Math.random() * heartCanvas.width,
+          y: Math.random() * heartCanvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          p: Math.random() * 6.28,
+        }));
+      }
+
+      function triggerStarExplosion() {
+        if (currentChapter !== 3 || starPhase !== "idle") return;
+        starPhase = "exploding";
+        phaseTime = 0;
+        starPrompt.style.opacity = "0";
+
+        const cx = heartCanvas.width * 0.5;
+        const cy = heartCanvas.height * 0.48;
+        const scale = Math.min(heartCanvas.width, heartCanvas.height) / 36;
+        const count = 460;
+        const palette = ["#ffe6b0", "#f5c97a", "#f2a7bb", "#ff8fab", "#ffffff"];
+
+        starParticles = [];
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 3.2 + Math.random() * 9.5;
+          // Distribute particles along heart contour + lush inner glow fill
+          const ringScale = i < 310 ? scale * (0.94 + Math.random() * 0.12) : scale * (0.55 + Math.random() * 0.36);
+          const target = getHeartTarget(i, i < 310 ? 310 : 150, cx, cy, ringScale);
+          starParticles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            tx: target.x, ty: target.y,
+            r: 1.8 + Math.random() * 2.8,
+            color: palette[i % palette.length],
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      chapters[3].addEventListener("pointerdown", (e) => {
+        if (e.target.closest("#envelopeBtn") || e.target.closest("#letterOverlay")) return;
+        triggerStarExplosion();
+      });
+      envelopeBtn.addEventListener("click", () => {
+        if (starPhase !== "formed") return;
+        envelopeBtn.classList.add("opened");
+        setTimeout(() => {
+          letterOverlay.classList.remove("hidden");
+          letterOverlay.classList.add("flex");
+        }, 480);
+      });
+      document.getElementById("closeLetterBtn").addEventListener("click", () => {
+        letterOverlay.classList.add("hidden");
+        letterOverlay.classList.remove("flex");
+      });
+
+      function animateHeart(now) {
+        if (currentChapter === 3) {
+          const w = heartCanvas.width, h = heartCanvas.height;
+          const cx = w * 0.5, cy = h * 0.48;
+          hCtx.fillStyle = "rgba(4, 7, 22, 0.28)";
+          hCtx.fillRect(0, 0, w, h);
+
+          // Twinkling night background
+          bgStarsH.forEach((s) => {
+            const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.002 + s.p));
+            hCtx.fillStyle = `rgba(255,244,218,${a * 0.45})`;
+            hCtx.beginPath(); hCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); hCtx.fill();
+          });
+
+          if (starPhase === "idle") {
+            const pulse = 1 + 0.14 * Math.sin(now * 0.0045);
+            const r = 24 * pulse;
+            const halo = hCtx.createRadialGradient(cx, cy, 4, cx, cy, r * 6);
+            halo.addColorStop(0, "rgba(255, 248, 220, 0.95)");
+            halo.addColorStop(0.22, "rgba(245, 201, 122, 0.55)");
+            halo.addColorStop(0.55, "rgba(242, 167, 187, 0.16)");
+            halo.addColorStop(1, "rgba(0,0,0,0)");
+            hCtx.fillStyle = halo;
+            hCtx.beginPath(); hCtx.arc(cx, cy, r * 6, 0, Math.PI * 2); hCtx.fill();
+
+            // 4-point radiant star core
+            hCtx.save();
+            hCtx.translate(cx, cy);
+            hCtx.rotate(now * 0.0005);
+            hCtx.fillStyle = "#fffdf2";
+            hCtx.beginPath();
+            for (let i = 0; i < 8; i++) {
+              const rad = i % 2 === 0 ? r * 1.45 : r * 0.36;
+              const ang = (i * Math.PI) / 4;
+              if (i === 0) hCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+              else hCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+            }
+            hCtx.closePath();
+            hCtx.fill();
+            hCtx.restore();
+          } else {
+            phaseTime++;
+            if (starPhase === "exploding" && phaseTime > 48) {
+              starPhase = "forming";
+              phaseTime = 0;
+            }
+            if (starPhase === "forming" && phaseTime > 85) {
+              starPhase = "formed";
+              envelopeWrapper.style.opacity = "1";
+              envelopeWrapper.style.pointerEvents = "auto";
+              envelopeBtn.style.pointerEvents = "auto";
+            }
+
+            const heartBeat = starPhase === "formed" ? 1 + 0.035 * Math.sin(now * 0.0038) : 1;
+
+            starParticles.forEach((p) => {
+              if (starPhase === "exploding") {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+              } else {
+                const tx = cx + (p.tx - cx) * heartBeat;
+                const ty = cy + (p.ty - cy) * heartBeat;
+                p.x += (tx - p.x) * 0.065;
+                p.y += (ty - p.y) * 0.065;
+              }
+
+              const twinkle = 0.65 + 0.35 * Math.sin(now * 0.005 + p.phase);
+              hCtx.save();
+              hCtx.fillStyle = p.color;
+              hCtx.shadowColor = p.color;
+              hCtx.shadowBlur = 10;
+              hCtx.globalAlpha = twinkle;
+              hCtx.beginPath();
+              hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              hCtx.fill();
+              hCtx.restore();
+            });
+            hCtx.globalAlpha = 1;
+          }
+        }
+        requestAnimationFrame(animateHeart);
+      }
+      requestAnimationFrame(animateHeart);
+
+      // =========================================================================
+      // CHAPTER 4: LANTERNS OVER THE NILE FINALE
+      // =========================================================================
+      const nileCanvas = document.getElementById("nileCanvas");
+      const nCtx = nileCanvas.getContext("2d");
+      let nW = window.innerWidth, nH = window.innerHeight, horizonY = nH * 0.7;
+      let nStars = [], lanterns = [], sparkles = [], palms = [];
+
+      const WISHES = [
+        "Peace & healing / راحة وشفاء",
+        "Take your time / على مهلك",
+        "My Nono / نونتي",
+        "5 Years / 5 سنين",
+        "Safe with me / في أمان",
+        "No rush / من غير استعجال",
+      ];
+      const PALETTES = [
+        { core: "#fff7dc", mid: "#f9be64", outer: "#d97236", glow: "rgba(255,194,102," },
+        { core: "#fff2d6", mid: "#f4a950", outer: "#c85f32", glow: "rgba(244,169,80," },
+        { core: "#ffeedd", mid: "#f2a684", outer: "#b85c52", glow: "rgba(242,166,132," },
+      ];
+
+      function initNileScene() {
+        nW = window.innerWidth; nH = window.innerHeight; horizonY = nH * 0.7;
+        nileCanvas.width = nW; nileCanvas.height = nH;
+        nStars = Array.from({ length: 140 }, () => ({
+          x: Math.random() * nW, y: Math.random() * (horizonY - 20),
+          r: Math.random() * 1.4 + 0.3, p: Math.random() * 6.28, s: 0.7 + Math.random() * 1.6,
+        }));
+        palms = [0.06, 0.12, 0.88, 0.94].map((nx, i) => ({
+          x: nx * nW, h: 48 + (i % 2) * 18, lean: i < 2 ? 12 : -12,
+        }));
+        if (lanterns.length === 0) {
+          for (let i = 0; i < 16; i++) {
+            lanterns.push(makeLantern(Math.random() * nW, horizonY * (0.12 + Math.random() * 0.84), null, false));
+          }
+        }
+      }
+
+      function makeLantern(x, y, text = null, hero = false) {
+        return {
+          x, y, text, hero,
+          size: hero ? 22 : 10 + Math.random() * 11,
+          vy: hero ? 0.65 : 0.3 + Math.random() * 0.38,
+          phase: Math.random() * 6.28,
+          pal: PALETTES[Math.floor(Math.random() * PALETTES.length)],
+          alpha: hero ? 1 : 0.6 + Math.random() * 0.35,
+        };
+      }
+
+      function launchLantern(x, y, text = null, hero = false) {
+        const msg = text || WISHES[Math.floor(Math.random() * WISHES.length)];
+        lanterns.push(makeLantern(x, Math.min(y, horizonY - 12), msg, hero));
+        for (let i = 0; i < (hero ? 20 : 10); i++) {
+          const a = Math.random() * Math.PI * 2, s = 0.5 + Math.random() * 1.5;
+          sparkles.push({ x, y: Math.min(y, horizonY - 12), vx: Math.cos(a) * s, vy: Math.sin(a) * s - 0.4, life: 1 });
+        }
+        if (lanterns.length > 34) {
+          const idx = lanterns.findIndex((l) => !l.hero);
+          if (idx !== -1) lanterns.splice(idx, 1);
+        }
+      }
+
+      nileCanvas.addEventListener("pointerdown", (e) => {
+        const rect = nileCanvas.getBoundingClientRect();
+        launchLantern(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      document.getElementById("wishForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("wishInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        launchLantern(nW * (0.35 + Math.random() * 0.3), horizonY - 28, val, true);
+        inp.value = "";
+        chapters[4].scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.querySelectorAll(".memory-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const opening = !card.classList.contains("expanded");
+          card.classList.toggle("expanded");
+          if (opening) launchLantern(nW * (0.25 + Math.random() * 0.5), horizonY - 24, card.dataset.wish, true);
+        });
+      });
+
+      function animateNile(now) {
+        if (currentChapter === 4) {
+          const t = now * 0.001;
+          // Sky
+          const sky = nCtx.createLinearGradient(0, 0, 0, horizonY);
+          sky.addColorStop(0, "#040819"); sky.addColorStop(0.55, "#0b1433");
+          sky.addColorStop(0.84, "#1e2342"); sky.addColorStop(1, "#4c3638");
+          nCtx.fillStyle = sky; nCtx.fillRect(0, 0, nW, horizonY);
+
+          // Moon
+          const mx = nW * 0.22, my = horizonY * 0.26, mr = Math.min(32, Math.max(20, nW * 0.03));
+          const mh = nCtx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4);
+          mh.addColorStop(0, "rgba(255,232,178,0.28)"); mh.addColorStop(1, "rgba(0,0,0,0)");
+          nCtx.fillStyle = mh; nCtx.beginPath(); nCtx.arc(mx, my, mr * 4, 0, Math.PI * 2); nCtx.fill();
+          nCtx.fillStyle = "#fff1c7"; nCtx.beginPath(); nCtx.arc(mx, my, mr, 0, Math.PI * 2); nCtx.fill();
+          nCtx.fillStyle = "#08102b"; nCtx.beginPath(); nCtx.arc(mx + mr * 0.36, my - mr * 0.14, mr * 0.9, 0, Math.PI * 2); nCtx.fill();
+
+          // Stars
+          nStars.forEach((s) => {
+            const a = 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
+            nCtx.fillStyle = `rgba(255,244,218,${a})`;
+            nCtx.beginPath(); nCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); nCtx.fill();
+          });
+
+          // Palms
+          palms.forEach((p) => {
+            nCtx.strokeStyle = "#050919"; nCtx.lineWidth = 3;
+            nCtx.beginPath(); nCtx.moveTo(p.x, horizonY);
+            nCtx.quadraticCurveTo(p.x + p.lean * 0.4, horizonY - p.h * 0.5, p.x + p.lean, horizonY - p.h);
+            nCtx.stroke();
+          });
+
+          // Lanterns
+          for (let i = lanterns.length - 1; i >= 0; i--) {
+            const l = lanterns[i];
+            l.y -= l.vy;
+            l.x += Math.sin(t * 0.7 + l.phase) * 0.35;
+            const fl = 0.9 + 0.1 * Math.sin(t * 6.5 + l.phase);
+            const hR = l.size * (l.hero ? 4.2 : 3);
+            const lh = nCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, hR);
+            lh.addColorStop(0, `${l.pal.glow}${0.45 * l.alpha})`); lh.addColorStop(1, "rgba(0,0,0,0)");
+            nCtx.fillStyle = lh; nCtx.beginPath(); nCtx.arc(l.x, l.y, hR, 0, Math.PI * 2); nCtx.fill();
+
+            nCtx.fillStyle = l.pal.mid;
+            nCtx.globalAlpha = l.alpha * fl;
+            nCtx.beginPath();
+            nCtx.ellipse(l.x, l.y, l.size * 0.44, l.size * 0.58, 0, 0, Math.PI * 2);
+            nCtx.fill();
+            nCtx.fillStyle = "#fffdf2";
+            nCtx.beginPath();
+            nCtx.arc(l.x, l.y + l.size * 0.18, l.size * 0.15, 0, Math.PI * 2);
+            nCtx.fill();
+            nCtx.globalAlpha = 1;
+
+            if (l.text) {
+              nCtx.font = l.hero ? '500 13px "Cairo", sans-serif' : '400 11px "Cairo", sans-serif';
+              nCtx.textAlign = "center";
+              nCtx.fillStyle = "rgba(255,244,214,0.92)";
+              nCtx.fillText(l.text, l.x, l.y - l.size * 0.95);
+            }
+            if (l.y < -60) {
+              if (l.hero) lanterns.splice(i, 1);
+              else { l.y = horizonY - 6; l.x = Math.random() * nW; }
+            }
+          }
+
+          // Sparkles
+          for (let i = sparkles.length - 1; i >= 0; i--) {
+            const sp = sparkles[i]; sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.018;
+            if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
+            nCtx.fillStyle = `rgba(255,232,168,${sp.life})`;
+            nCtx.beginPath(); nCtx.arc(sp.x, sp.y, 1.8 * sp.life, 0, Math.PI * 2); nCtx.fill();
+          }
+
+          // Water
+          const wg = nCtx.createLinearGradient(0, horizonY, 0, nH);
+          wg.addColorStop(0, "#191c34"); wg.addColorStop(0.3, "#0b1128"); wg.addColorStop(1, "#030510");
+          nCtx.fillStyle = wg; nCtx.fillRect(0, horizonY, nW, nH - horizonY);
+          for (let i = 0; i < 16; i++) {
+            const frac = i / 16, ry = horizonY + 8 + frac * (nH - horizonY - 14);
+            const wx = Math.sin(t * 2 + i * 0.9) * (6 + frac * 12);
+            const rw = mr * (1.1 - frac * 0.45);
+            nCtx.fillStyle = `rgba(255,232,178,${(1 - frac) * 0.16})`;
+            nCtx.fillRect(mx - rw / 2 + wx, ry, rw, 2);
+          }
+          lanterns.forEach((l) => {
+            const d = Math.max(0, horizonY - l.y);
+            const fade = Math.max(0, 1 - d / (horizonY * 1.05));
+            if (fade <= 0.02) return;
+            nCtx.fillStyle = `${l.pal.glow}${fade * 0.28})`;
+            nCtx.beginPath();
+            nCtx.ellipse(l.x + Math.sin(t * 2.5 + l.phase) * 5, horizonY + Math.min((nH - horizonY) * 0.85, d * 0.34 + 6), l.size * 1.6, 3, 0, 0, Math.PI * 2);
+            nCtx.fill();
+          });
+        }
+        requestAnimationFrame(animateNile);
+      }
+      requestAnimationFrame(animateNile);
+
+      window.addEventListener("resize", () => {
+        resizeDust();
+        if (currentChapter === 2) resizeReasonsCanvas();
+        if (currentChapter === 3) { heartCanvas.width = window.innerWidth; heartCanvas.height = window.innerHeight; }
+        if (currentChapter === 4) initNileScene();
+      });
+    })();
+  </script>
+</body>
+</html>
